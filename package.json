@@ -1,0 +1,21 @@
+{
+  "name": "pom-playwright",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kutsuruk/pom-playwright.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Kutsuruk/pom-playwright/issues"
+  },
+  "homepage": "https://github.com/Kutsuruk/pom-playwright#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11"
+  }
+}
