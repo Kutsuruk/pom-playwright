@@ -15,8 +15,8 @@ export abstract class BasePage {
     await this.toLocator(selector).click();
   }
 
-  protected async basePageFill(selector: string | Locator, value: string): Promise<void> {
-    await this.toLocator(selector).fill(value);
+  protected async basePageFill(selector: string | Locator, value: string | number): Promise<void> {
+    await this.toLocator(selector).fill(String(value));
   }
 
   protected async basePageExpectedVisible(selector: string | Locator): Promise<void> {
