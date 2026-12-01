@@ -4,6 +4,7 @@ import { LoginPage } from './LoginPage';
 import { CheckboxesPage } from './CheckboxesPage';
 import { AddRemovePage } from './AddRemovePage';
 import { LargeFormPage } from './LargeFormPage';
+import { StatusCodesPage } from './StatusCodesPage';
 
 export default class ManagePage {
   constructor(private readonly page: Page) {}
@@ -13,6 +14,7 @@ export default class ManagePage {
   private _checkboxes?: CheckboxesPage;
   private _addremove?: AddRemovePage;
   private _largeform?: LargeFormPage;
+  private _status?: StatusCodesPage;
 
   get loginPage(): LoginPage {
     if (!this._login) {
@@ -36,5 +38,9 @@ export default class ManagePage {
 
   get largeFormPage(): LargeFormPage {
     return (this._largeform ??= new LargeFormPage(this.page));
+  }
+
+  get statusCodesPage(): StatusCodesPage {
+    return (this._status ??= new StatusCodesPage(this.page));
   }
 }
