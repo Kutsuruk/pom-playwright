@@ -9,7 +9,7 @@ export class SecurePage extends BasePage {
   }
 
   async logout() {
-    await this.basePageClick(this.page.getByRole('button', { name: 'Logout' }));
-    await this.page.waitForURL('/login');
+    await this.basePageClick(this.page.getByRole('link', { name: 'Logout' }));
+    await this.page.waitForURL('**/login');
   }
 }
