@@ -6,13 +6,7 @@ export class LargeFormPage extends BasePage {
     await this.goToUrl('/large_form');
   }
 
-  async fillAccountSection(
-    firstname: string,
-    lastname: string,
-    email: string,
-    password: string,
-    nickname?: string | undefined,
-  ) {
+  async fillAccountSection(firstname: string, lastname: string, email: string, password: string) {
     await this.basePageFill(this.page.getByLabel('First name'), firstname);
     await this.basePageFill(this.page.getByLabel('Last name'), lastname);
     await this.basePageFill(this.page.locator('input[name="email"]'), email);
@@ -29,7 +23,7 @@ export class LargeFormPage extends BasePage {
     await this.basePageFill(this.page.getByLabel('Birthday'), birthday);
     await this.basePageFill(this.page.locator('input[name="age"]'), age);
     await this.page.getByRole('combobox', { name: 'Country' }).selectOption({ label: country });
-    await this.page.locator('select[multiple]').selectOption({ label: language });
+    await this.page.locator('select[name="languages[]"]').selectOption({ label: language });
     await this.basePageFill(this.page.getByLabel('About you'), about);
   }
 
@@ -44,14 +38,14 @@ export class LargeFormPage extends BasePage {
       await slider.press('ArrowRight');
     }
 
-    await this.basePageClick(this.page.getByRole('radio').first());
-    await this.basePageClick(this.page.getByRole('checkbox').first());
+    await this.page.locator('input[name="contact"][value="email"]').check();
+    await this.page.locator('input[name="interests[]"][value="testing"]').check();
     await expect(slider).toHaveValue(String(experience));
     await this.basePageFill(this.page.locator('input[name="color"]'), '#0099ff');
   }
 
   async fillTermsSectionAndSubmit() {
-    await this.basePageClick(this.page.locator('#terms'));
+    await this.page.getByRole('checkbox', { name: 'I accept the terms' }).check();
     await this.basePageClick(this.page.getByRole('button', { name: 'Submit' }));
   }
 }

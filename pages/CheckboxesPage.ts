@@ -11,7 +11,7 @@ export class CheckboxesPage extends BasePage {
     super(page);
 
     this.firstCheckbox = this.page.getByRole('checkbox', { name: 'checkbox 1' });
-    this.secondCheckbox = this.page.getByRole('checkbox', { name: 'checkbox 1' });
+    this.secondCheckbox = this.page.getByRole('checkbox', { name: 'checkbox 2' });
     this.form = this.page.locator('#checkboxes');
   }
 

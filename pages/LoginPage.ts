@@ -13,7 +13,6 @@ export class LoginPage extends BasePage {
   }
 
   async failedUserLogin() {
-    await this.basePageClick(this.page.getByRole('button', { name: 'Login' }));
     await this.basePageExpectedVisible(this.page.locator('#flash'));
     await expect(this.page.locator('#flash')).toContainText('Your username is invalid!');
   }

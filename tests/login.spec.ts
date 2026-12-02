@@ -16,6 +16,7 @@ test.describe('Login flow', () => {
 
   test('Failed login', async () => {
     await mp.loginPage.openLoginPage();
+    await mp.loginPage.userLogin('failed', 'failed');
     await mp.loginPage.failedUserLogin();
   });
 });
