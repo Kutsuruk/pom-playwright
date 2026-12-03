@@ -5,6 +5,7 @@ import { CheckboxesPage } from './CheckboxesPage';
 import { AddRemovePage } from './AddRemovePage';
 import { LargeFormPage } from './LargeFormPage';
 import { StatusCodesPage } from './StatusCodesPage';
+import { HoverPage } from './HoversPage';
 
 export default class ManagePage {
   constructor(private readonly page: Page) {}
@@ -15,6 +16,7 @@ export default class ManagePage {
   private _addremove?: AddRemovePage;
   private _largeform?: LargeFormPage;
   private _status?: StatusCodesPage;
+  private _hover?: HoverPage;
 
   get loginPage(): LoginPage {
     if (!this._login) {
@@ -42,5 +44,9 @@ export default class ManagePage {
 
   get statusCodesPage(): StatusCodesPage {
     return (this._status ??= new StatusCodesPage(this.page));
+  }
+
+  get hoverPage(): HoverPage {
+    return (this._hover ??= new HoverPage(this.page));
   }
 }
