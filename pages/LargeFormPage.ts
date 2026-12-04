@@ -58,7 +58,7 @@ export class LargeFormPage extends BasePage {
   }
 
   async openLargeFormPage() {
-    await this.goToUrl('https://the-internet.herokuapp.com/large_form');
+    await this.goToUrl('/large_form');
   }
 
   async fillAccountSection(firstname: string, lastname: string, email: string, password: string) {

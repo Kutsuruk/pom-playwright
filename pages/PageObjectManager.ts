@@ -7,7 +7,7 @@ import { LargeFormPage } from './LargeFormPage';
 import { StatusCodesPage } from './StatusCodesPage';
 import { HoverPage } from './HoversPage';
 
-export default class ManagePage {
+export default class PageObjectManager {
   constructor(private readonly page: Page) {}
 
   private _login?: LoginPage;
