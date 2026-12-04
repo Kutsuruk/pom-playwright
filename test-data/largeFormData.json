@@ -1,0 +1,19 @@
+{
+  "accountSection": {
+    "firstname": "John",
+    "lastname": "Doe",
+    "email": "johndoe@test.com",
+    "password": "Strongpassword!"
+  },
+  "detailsSection": {
+    "birthday": "2001-10-19",
+    "age": 25,
+    "country": "de",
+    "language": ["English"],
+    "about": "I learn Playwright"
+  },
+  "preferencesSection": {
+    "experience": 5,
+    "colorRgb": "#0099ff"
+  }
+}

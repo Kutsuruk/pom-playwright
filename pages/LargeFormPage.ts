@@ -58,7 +58,7 @@ export class LargeFormPage extends BasePage {
   }
 
   async openLargeFormPage() {
-    await this.goToUrl('/large_form');
+    await this.goToUrl('https://the-internet.herokuapp.com/large_form');
   }
 
   async fillAccountSection(firstname: string, lastname: string, email: string, password: string) {
@@ -72,13 +72,13 @@ export class LargeFormPage extends BasePage {
     birthday: string,
     age: number,
     country: string,
-    language: string,
+    language: string[],
     about: string,
   ) {
     await this.basePageFill(this.birthdayField, birthday);
     await this.basePageFill(this.ageField, age);
-    await this.countrySelector.selectOption({ label: country });
-    await this.languageSelector.selectOption({ label: language });
+    await this.countrySelector.selectOption(country);
+    await this.languageSelector.selectOption({ label: language[0] });
     await this.basePageFill(this.aboutField, about);
   }
 
