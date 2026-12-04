@@ -1,22 +1,15 @@
-import test from '@playwright/test';
-import ManagePage from '../pages/ManagePage';
+import { test, expect } from '../fixtures/pom.fixture';
 
 test.describe('Login flow', () => {
-  let mp: ManagePage;
-
-  test.beforeEach(({ page }) => {
-    mp = new ManagePage(page);
+  test('Login with valid credentials', async ({ pm, validUser }) => {
+    await pm.loginPage.openLoginPage();
+    await pm.loginPage.userLogin(validUser.username, validUser.password);
+    await pm.securePage.assertSuccess();
   });
 
-  test('Login with valid credentials', async () => {
-    await mp.loginPage.openLoginPage();
-    await mp.loginPage.userLogin('tomsmith', 'SuperSecretPassword!');
-    await mp.securePage.assertSuccess();
-  });
-
-  test('Failed login', async () => {
-    await mp.loginPage.openLoginPage();
-    await mp.loginPage.userLogin('failed', 'failed');
-    await mp.loginPage.failedUserLogin();
+  test('Failed login', async ({ pm, invalidUser }) => {
+    await pm.loginPage.openLoginPage();
+    await pm.loginPage.userLogin(invalidUser.username, invalidUser.password);
+    await pm.loginPage.failedUserLogin();
   });
 });

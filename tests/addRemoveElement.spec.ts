@@ -1,22 +1,16 @@
-import { expect, test } from '@playwright/test';
-import ManagePage from '../pages/ManagePage';
+import { expect, test } from '../fixtures/pom.fixture';
 
 test.describe('Add and remove element flow', () => {
-  let mp: ManagePage;
-
-  test.beforeEach(async ({ page }) => {
-    mp = new ManagePage(page);
-    await mp.addRemovePage.openAddRemovePage();
-  });
-
-  test('Add a new element on the page', async ({ page }) => {
-    await mp.addRemovePage.addElement();
+  test('Add a new element on the page', async ({ pm, page }) => {
+    await pm.addRemovePage.openAddRemovePage();
+    await pm.addRemovePage.addElement();
     await expect(page.locator('#elements').getByRole('button', { name: 'Delete' })).toBeVisible();
   });
 
-  test('Delete element from the page', async ({ page }) => {
-    await mp.addRemovePage.addElement();
-    await mp.addRemovePage.deleteElement();
+  test('Delete element from the page', async ({ pm, page }) => {
+    await pm.addRemovePage.openAddRemovePage();
+    await pm.addRemovePage.addElement();
+    await pm.addRemovePage.deleteElement();
     await expect(page.locator('#elements')).toBeEmpty();
   });
 });

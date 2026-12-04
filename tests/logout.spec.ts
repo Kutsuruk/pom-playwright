@@ -1,17 +1,10 @@
-import test from '@playwright/test';
-import ManagePage from '../pages/ManagePage';
+import { test } from '../fixtures/pom.fixture';
 
 test.describe('Logout flow', () => {
-  let mp: ManagePage;
-
-  test.beforeEach(({ page }) => {
-    mp = new ManagePage(page);
-  });
-
-  test('Logout from secure page', async () => {
-    await mp.loginPage.openLoginPage();
-    await mp.loginPage.userLogin('tomsmith', 'SuperSecretPassword!');
-    await mp.securePage.assertSuccess();
-    await mp.securePage.logout();
+  test('Logout from secure page', async ({ pm, validUser }) => {
+    await pm.loginPage.openLoginPage();
+    await pm.loginPage.userLogin(validUser.username, validUser.password);
+    await pm.securePage.assertSuccess();
+    await pm.securePage.logout();
   });
 });
