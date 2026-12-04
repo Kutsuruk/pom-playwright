@@ -18,14 +18,17 @@ test.describe('Fill all fields and submit Large Form', () => {
       'English',
       'I learn Playwright',
     );
-    await mp.largeFormPage.fillPreferencesSection();
 
-    await expect(page.locator('#first-name')).toHaveValue('John');
-    await expect(page.locator('#last-name')).toHaveValue('Doe');
-    await expect(page.locator('input[name="email"]')).toHaveValue('johndoe@test.com');
-    await expect(page.locator('select[name="country"]')).toHaveValue('de');
-    await expect(page.locator('select[name="languages[]"]')).toHaveValues(['English']);
-    await expect(page.locator('#experience')).toHaveValue('4');
+    const experience = 5;
+    const color = '#0099ff';
+
+    await mp.largeFormPage.fillPreferencesSection(experience, color);
+    await expect(mp.largeFormPage.firstNameInput).toHaveValue('John');
+    await expect(mp.largeFormPage.lastNameInput).toHaveValue('Doe');
+    await expect(mp.largeFormPage.emailInput).toHaveValue('johndoe@test.com');
+    await expect(mp.largeFormPage.countrySelect).toHaveValue('de');
+    await expect(mp.largeFormPage.languageSelect).toHaveValues(['English']);
+    await expect(mp.largeFormPage.experienceSlider).toHaveValue(String(experience));
 
     const submission = page.waitForResponse(
       (response) =>
