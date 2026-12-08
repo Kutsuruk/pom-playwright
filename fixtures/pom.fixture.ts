@@ -1,9 +1,9 @@
 import { LargeFormPage } from './../pages/LargeFormPage';
 import { test as base, expect } from '@playwright/test';
 import PageObjectManager from '../pages/PageObjectManager';
-import validUser from '../test-data/loginValidUser.json';
-import invalidUser from '../test-data/loginInvalidUser.json';
-import largeFormData from '../test-data/largeFormData.json';
+import { validUser } from '../test-data/loginValidUser';
+import { invalidUser } from '../test-data/loginInvalidUser';
+import { largeFormData } from '../test-data/largeFormData';
 
 type MyFixture = {
   pm: PageObjectManager;
@@ -35,9 +35,9 @@ export const test = base.extend<MyFixture>({
     await use(new PageObjectManager(page));
   },
 
-  validUser: validUser,
-  invalidUser: invalidUser,
-  largeFormData: largeFormData,
+  validUser,
+  invalidUser,
+  largeFormData,
 });
 
 export { expect } from '@playwright/test';

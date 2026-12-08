@@ -21,6 +21,7 @@
   "homepage": "https://github.com/Kutsuruk/pom-playwright#readme",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10"
   }
 }

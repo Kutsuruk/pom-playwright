@@ -1,0 +1,52 @@
+# .github/workflows/playwright.yml
+name: Playwright CI
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TEST_USER: ${{ secrets.TEST_USER }}
+      TEST_PASS: ${{ secrets.TEST_PASS }}
+      FAILED_TEST_USER: ${{ secrets.FAILED_TEST_USER }}
+      FAILED_TEST_PASS: ${{ secrets.FAILED_TEST_PASS }}
+      BASE_URL: ${{ secrets.BASE_URL }}
+      LARGE_FORM_FIRSTNAME: ${{ secrets.LARGE_FORM_FIRSTNAME }}
+      LARGE_FORM_LASTNAME: ${{ secrets.LARGE_FORM_LASTNAME }}
+      LARGE_FORM_EMAIL: ${{ secrets.LARGE_FORM_EMAIL }}
+      LARGE_FORM_PASSWORD: ${{ secrets.LARGE_FORM_PASSWORD }}
+      LARGE_FORM_BIRTHDAY: ${{ secrets.LARGE_FORM_BIRTHDAY }}
+      LARGE_FORM_AGE: ${{ secrets.LARGE_FORM_AGE }}
+      LARGE_FORM_COUNTRY: ${{ secrets.LARGE_FORM_COUNTRY }}
+      LARGE_FORM_LANGUAGE: ${{ secrets.LARGE_FORM_LANGUAGE }}
+      LARGE_FORM_ABOUT: ${{ secrets.LARGE_FORM_ABOUT }}
+      LARGE_FORM_EXPERIENCE: ${{ secrets.LARGE_FORM_EXPERIENCE }}
+      LARGE_FORM_COLOR_RGB: ${{ secrets.LARGE_FORM_COLOR_RGB }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps & browsers
+        run: |
+          npm ci
+          npx playwright install --with-deps
+
+      - name: Run Playwright tests
+        run: npx playwright test --reporter=html
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
