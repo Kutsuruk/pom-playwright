@@ -10,14 +10,22 @@ export class CheckboxesPage extends BasePage {
   constructor(page: Page) {
     super(page);
 
-    this.firstCheckbox = this.page.getByRole('checkbox', { name: 'checkbox 1' });
-    this.secondCheckbox = this.page.getByRole('checkbox', { name: 'checkbox 2' });
     this.form = this.page.locator('#checkboxes');
+    this.firstCheckbox = this.form.getByRole('checkbox').first();
+    this.secondCheckbox = this.form.getByRole('checkbox').last();
   }
 
   async openCheckboxesPage(): Promise<void> {
     await this.goToUrl('/checkboxes');
     await this.basePageExpectedVisible(this.form);
+  }
+
+  get firstCheckboxInput(): Locator {
+    return this.firstCheckbox;
+  }
+
+  get secondCheckboxInput(): Locator {
+    return this.secondCheckbox;
   }
 
   async checkFirstCheckbox() {
@@ -27,6 +35,7 @@ export class CheckboxesPage extends BasePage {
 
   async uncheckFirstCheckbox() {
     await this.firstCheckbox.uncheck();
+    await expect(this.firstCheckbox).not.toBeChecked();
   }
 
   async checkSecondCheckbox() {
@@ -36,5 +45,6 @@ export class CheckboxesPage extends BasePage {
 
   async uncheckSecondCheckbox() {
     await this.secondCheckbox.uncheck();
+    await expect(this.secondCheckbox).not.toBeChecked();
   }
 }

@@ -1,0 +1,90 @@
+Playwright Test Improvement Roadmap
+===================================
+
+Target site: https://the-internet.herokuapp.com
+Project pattern: Playwright Test + Page Object Model (POM)
+
+What is already covered
+-----------------------
+- Form Authentication: successful login and an invalid login.
+- Secure Area: successful-login message and logout navigation.
+- Add/Remove Elements: add one button and remove it.
+- Hovers: hover over the first user card and follow its profile link.
+- Large Form: fill fields, check selected values, submit, and verify the POST response is 200.
+- Status Codes: visit 200, 301, 404, and 500 pages and check their page text and URLs.
+
+Existing code worth reusing
+---------------------------
+- CheckboxesPage already has methods to open the page and check/uncheck both boxes.
+  It is not currently exposed by PageObjectManager and has no test spec.
+- LargeFormPage already models many controls, including terms, interests, contact
+  preference, and a multi-select. The current test checks only the first language
+  in its data and does not assert all submitted field values or a confirmation.
+
+What to do next (recommended order)
+-----------------------------------
+
+1. Add checkbox tests (best first task)
+   - Add CheckboxesPage to PageObjectManager.
+   - Create tests/checkboxes.spec.ts using the existing checkbox page object.
+   - Verify the initial state of both checkboxes, then check and uncheck each one.
+   - Verify the final checked state with Playwright expect assertions.
+   - Keep each test independent; do not rely on state left by another test.
+
+2. Expand existing tests with useful edge cases
+   - Add/Remove Elements: add several buttons, assert the count, remove one,
+     assert the remaining count, then remove all and assert the empty state.
+   - Login: check invalid username and invalid password separately, and assert
+     the expected error text for each. After logout, assert the login page or
+     login form is visible, not only that navigation completed.
+   - Hovers: check the other user cards and verify each revealed profile link
+     points to the expected profile. Keep the known demo "Not Found" result
+     explicit if testing the destination page.
+   - Large Form: assert every important entered value, test the multiple
+     language selection, and verify the response after submission. Test native
+     email validation with a malformed address. The current form does not mark
+     terms or other fields as required, so do not expect missing terms to block
+     submission unless the demo changes.
+   - Status Codes: consider separate named test cases for each code so failures
+     identify the affected status; retain checks for both URL and page content.
+
+3. Add a few straightforward new examples from the site
+   Suggested next pages, from simpler to more interactive:
+   - /dropdown: select each option and verify its selected value.
+   - /inputs: enter numeric values and verify the input value.
+   - /radio_buttons: select options and verify checked state.
+   - /dynamic_controls: add/remove a checkbox and enable/disable a text field;
+     wait for the control's visible/enabled state rather than a fixed sleep.
+   - /dynamic_loading: start the example and verify the final displayed result.
+   - /notification_message: trigger a message and assert its text/state.
+
+4. Continue to more complex browser interactions
+   - /javascript_alerts: test alert, confirm, and prompt dialogs.
+   - /upload and /download: exercise file selection and downloaded-file checks.
+   - /tables: verify selected rows/cells and sorting if the example provides it.
+   - /frames and /windows: assert content in the correct frame or new page.
+   - /basic_auth: configure authentication in the browser context and verify
+     the protected page.
+   - /responsive: check key content at desktop and mobile viewport sizes.
+
+5. Keep the POM suite maintainable
+   - For each new example, create a focused page object and spec, then expose the
+     page object through PageObjectManager and the existing pm fixture.
+   - Keep locators and user actions in the page object; keep scenario setup and
+     expected outcomes in the spec.
+   - Prefer role/label-based locators where practical and use web-first
+     assertions such as toBeVisible(), toHaveValue(), and toBeChecked().
+   - Avoid fixed waits; wait for a meaningful locator, URL, or response.
+   - Add test data only when it improves clarity or supports meaningful variants.
+
+Suggested implementation sequence
+---------------------------------
+Start with the checkbox integration and tests. Then improve logout and
+add/remove assertions, followed by one small new page such as /dropdown.
+Run the relevant spec while developing, then run the full suite with:
+
+    npm test
+
+The site is a public demonstration app. Keep tests independent of persistent
+server-side state, and avoid depending on implementation details that may
+change without affecting the example's user-visible behavior.

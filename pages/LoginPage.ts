@@ -26,8 +26,12 @@ export class LoginPage extends BasePage {
     await this.basePageClick(this.loginButton);
   }
 
-  async failedUserLogin() {
+  async failedUserLogin(expectedMessage: string) {
     await this.basePageExpectedVisible(this.errorMessage);
-    await expect(this.errorMessage).toContainText('Your username is invalid!');
+    await expect(this.errorMessage).toContainText(expectedMessage);
+  }
+
+  async assertLoginFormVisible() {
+    await this.basePageExpectedVisible(this.loginButton);
   }
 }

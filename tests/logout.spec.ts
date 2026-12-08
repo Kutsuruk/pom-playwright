@@ -6,5 +6,6 @@ test.describe('Logout flow', () => {
     await pm.loginPage.userLogin(validUser.username, validUser.password);
     await pm.securePage.assertSuccess();
     await pm.securePage.logout();
+    await pm.loginPage.assertLoginFormVisible();
   });
 });

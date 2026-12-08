@@ -7,9 +7,15 @@ test.describe('Login flow', () => {
     await pm.securePage.assertSuccess();
   });
 
-  test('Failed login', async ({ pm, invalidUser }) => {
+  test('Reject an invalid username', async ({ pm, invalidUser, validUser }) => {
     await pm.loginPage.openLoginPage();
-    await pm.loginPage.userLogin(invalidUser.username, invalidUser.password);
-    await pm.loginPage.failedUserLogin();
+    await pm.loginPage.userLogin(invalidUser.username, validUser.password);
+    await pm.loginPage.failedUserLogin('Your username is invalid!');
+  });
+
+  test('Reject an invalid password', async ({ pm, invalidUser, validUser }) => {
+    await pm.loginPage.openLoginPage();
+    await pm.loginPage.userLogin(validUser.username, invalidUser.password);
+    await pm.loginPage.failedUserLogin('Your password is invalid!');
   });
 });

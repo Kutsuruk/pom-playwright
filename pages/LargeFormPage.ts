@@ -57,6 +57,10 @@ export class LargeFormPage extends BasePage {
     return this.slider;
   }
 
+  async selectLanguages(languages: string[]) {
+    await this.languageSelector.selectOption(languages);
+  }
+
   async openLargeFormPage() {
     await this.goToUrl('/large_form');
   }
@@ -78,7 +82,7 @@ export class LargeFormPage extends BasePage {
     await this.basePageFill(this.birthdayField, birthday);
     await this.basePageFill(this.ageField, age);
     await this.countrySelector.selectOption(country);
-    await this.languageSelector.selectOption({ label: language[0] });
+    await this.selectLanguages(language);
     await this.basePageFill(this.aboutField, about);
   }
 
@@ -98,6 +102,10 @@ export class LargeFormPage extends BasePage {
 
   async fillTermsSectionAndSubmit() {
     await this.termsCheck.check();
+    await this.submitForm();
+  }
+
+  async submitForm() {
     await this.basePageClick(this.submitButton);
   }
 }

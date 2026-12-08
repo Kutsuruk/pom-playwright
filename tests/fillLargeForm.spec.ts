@@ -41,4 +41,20 @@ test.describe('Fill all fields and submit Large Form', () => {
     await pm.largeFormPage.fillTermsSectionAndSubmit();
     expect((await submission).status()).toBe(200);
   });
+
+  test('Select multiple languages', async ({ pm }) => {
+    await pm.largeFormPage.openLargeFormPage();
+    await pm.largeFormPage.selectLanguages(['English', 'German']);
+    await expect(pm.largeFormPage.languageSelect).toHaveValues(['English', 'German']);
+  });
+
+  test('Reject a malformed email address using browser validation', async ({ page, pm }) => {
+    await pm.largeFormPage.openLargeFormPage();
+    await pm.largeFormPage.emailInput.fill('not-an-email');
+    await pm.largeFormPage.submitForm();
+
+    await expect(page.locator('input:invalid')).toHaveCount(1);
+    await expect(pm.largeFormPage.emailInput).toHaveValue('not-an-email');
+    await expect(page).toHaveURL(/\/large_form\/?$/);
+  });
 });
