@@ -1,10 +1,9 @@
 import { test } from '../fixtures/pom.fixture';
 
 test.describe('Logout flow', () => {
-  test('Logout from secure page', async ({ pm, validUser }) => {
-    await pm.loginPage.openLoginPage();
-    await pm.loginPage.userLogin(validUser.username, validUser.password);
-    await pm.securePage.assertSuccess();
+  test('Logout from secure page', async ({ pm }) => {
+    await pm.securePage.openSecurePage();
+    await pm.securePage.assertSecurePageVisible();
     await pm.securePage.logout();
     await pm.loginPage.assertLoginFormVisible();
   });

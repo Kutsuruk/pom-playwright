@@ -12,6 +12,14 @@ export class SecurePage extends BasePage {
     this.logoutButton = this.page.getByRole('link', { name: 'Logout' });
   }
 
+  async openSecurePage() {
+    await this.goToUrl('/secure');
+  }
+
+  async assertSecurePageVisible() {
+    await this.basePageExpectedVisible(this.logoutButton);
+  }
+
   async assertSuccess() {
     await this.basePageExpectedVisible(this.successMessage);
     await expect(this.successMessage).toContainText('You logged into a secure area!');
